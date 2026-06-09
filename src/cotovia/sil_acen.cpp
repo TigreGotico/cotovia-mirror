@@ -432,7 +432,7 @@ char *grave(char * palabra, char * p)
       case 'i':
       case 'u':
          if( (p>palabra) &&  vocal((unsigned char)*(p-1))) {
-	   if (!(( (*(p-1)=='u') || (*(p - 1) == 'ü') ) && p>palabra+1 && ( (*p-2)=='q' || (*p-2)=='g' ) ))
+	   if (!(( (*(p-1)=='u') || (*(p - 1) == 'ü') ) && p>palabra+1 && ( (p[-2])=='q' || (p[-2])=='g' ) ))
                p--;
          }
       }
@@ -451,7 +451,7 @@ char *aguda(char * palabra, char * p)
       case 'i':
       case 'u':
          if( (p>palabra) &&  vocal((unsigned char)*(p-1))) {
-            if (!((*(p-1)=='u') && p>palabra+1 && ( (*p-2)=='q' || (*p-2)=='g' ) ))
+            if (!((*(p-1)=='u') && p>palabra+1 && ( (p[-2])=='q' || (p[-2])=='g' ) ))
                p--;
          }
       }
