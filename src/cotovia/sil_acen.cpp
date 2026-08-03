@@ -532,7 +532,7 @@ char *aguda(char * palabra, char * p)
    if ((pos_acento=strpbrk(pal_entrada,"ισ"))==NULL) return 0;
 
    cont=0;
-   while (*diacriticos_oposicion_aberta_pechada[cont++]!=0 ){
+   while (*diacriticos_oposicion_aberta_pechada[cont]!=0 ){
       if (strcmp(diacriticos_oposicion_aberta_pechada[cont],pal_entrada)==0){
           strncpy(pal_saida,pal_entrada,(pos_acento+1)-pal_entrada);
           pal_saida[(pos_acento+1)-pal_entrada]=0;
@@ -540,6 +540,7 @@ char *aguda(char * palabra, char * p)
           strcat(pal_saida,pos_acento+1);
           return 1;
       }
+      cont++;
    }
    return 0;
 }
